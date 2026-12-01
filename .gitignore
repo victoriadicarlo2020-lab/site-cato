@@ -1,0 +1,15 @@
+# Segredos e configurações locais
+.env
+.env.*
+*.pem
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Dependências e builds
+node_modules/
+
+# Ferramentas internas (não publicar)
+prospeccao/
