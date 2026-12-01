@@ -13,7 +13,7 @@ Nosso processo contempla 100% das etapas criativas e técnicas:
 A Cato Mídias detém o legítimo direito de uso, exibição e propriedade intelectual sobre todo o material audiovisual aqui publicado.
 
 ## Estrutura do Acervo (`assets/`)
-- `assets/stopmotions-destaque/`: 5 stop motions gastronômicos autorais para exibição em loop/destaque na interface.
+- `assets/portfolio/stopmotions-destaque/`: 5 stop motions gastronômicos autorais para exibição em loop/destaque na interface.
 - `assets/portfolio/emporio-cervejeiro/`: 1 vídeo, 1 stop motion e 5 fotos.
 - `assets/portfolio/ponto-do-chopp/`: 2 vídeos de apresentação, 4 fotos do espaço/apresentação e 2 fotos de divulgação.
 - `assets/portfolio/marmitaria-nova-brasa/`: 4 vídeos e 25 fotos gastronômicas.
