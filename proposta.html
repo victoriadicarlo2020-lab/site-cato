@@ -57,9 +57,16 @@
         .dif-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
 
         /* Prova visual: stop motion autoral */
-        .prova-video { margin-top: 16px; }
-        .prova-video video { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; background: var(--surface-light); }
-        .prova-video figcaption { margin-top: 10px; font-size: 0.8rem; color: var(--muted); text-align: center; line-height: 1.4; }
+        /* Prova visual dinâmica: muda conforme ?dor=foto|video|stopmotion */
+        .prova { margin-top: 16px; }
+        .prova-midias { display: grid; gap: 10px; }
+        .prova-midias img, .prova-midias video { display: block; width: 100%; max-width: 100%; height: auto; object-fit: cover; border-radius: 12px; background: var(--surface-light); }
+        .prova[data-tipo="foto"] .prova-midias { grid-template-columns: 1fr 1fr; }
+        .prova[data-tipo="foto"] img { aspect-ratio: 4 / 5; }
+        .prova[data-tipo="video"] .prova-midias { max-width: 300px; margin: 0 auto; }
+        .prova[data-tipo="video"] video { aspect-ratio: 9 / 16; }
+        .prova[data-tipo="stopmotion"] video { aspect-ratio: 1 / 1; }
+        .prova figcaption { margin-top: 10px; font-size: 0.8rem; color: var(--muted); text-align: center; line-height: 1.4; }
 
         /* Proposta Piloto */
         .proposta { background: linear-gradient(160deg, #1c160c 0%, #141414 100%); border: 1px solid var(--accent); }
@@ -118,9 +125,12 @@
             </div>
         </div>
 
-        <figure class="prova-video">
-            <video src="assets/proposta/stopmotion-proposta.mp4" poster="assets/proposta/stopmotion-proposta-poster.jpg" width="540" height="540" autoplay loop muted playsinline preload="metadata" aria-label="Stop motion gastronômico produzido pela Cato Mídias"></video>
-            <figcaption>Produção autoral Cato Mídias — quadro a quadro para despertar desejo imediato.</figcaption>
+        <!-- Preenchido pelo script conforme ?dor= (padrão: stopmotion), baixando só a mídia escolhida. Sem JS, mostra o stop motion. -->
+        <figure class="prova" id="prova" data-tipo="stopmotion">
+            <div class="prova-midias" id="prova-midias">
+                <noscript><video src="assets/proposta/stopmotion-proposta.mp4" poster="assets/proposta/stopmotion-proposta-poster.jpg" width="540" height="540" autoplay loop muted playsinline preload="metadata" aria-label="Stop motion gastronômico produzido pela Cato Mídias"></video></noscript>
+            </div>
+            <figcaption id="prova-legenda">Produção autoral Cato Mídias — quadro a quadro para despertar desejo imediato.</figcaption>
         </figure>
     </div>
 
@@ -167,6 +177,53 @@
     if (problema) {
         document.getElementById('texto-problema').textContent = problema;
     }
+    // Provas visuais por dor principal do restaurante (?dor=foto|video|stopmotion)
+    const PROVAS = {
+        foto: {
+            legenda: 'Luz de estúdio portátil e textura em primeiro plano: foto que faz o cliente parar no feed e escolher seu prato no iFood.',
+            midias: [
+                { tipo: 'img', src: 'assets/proposta/foto-burger-cascata.jpg', w: 720, h: 900, alt: 'Hambúrguer artesanal cortado ao meio, com bacon, queijo derretido e alface — Cascata Quintino II' },
+                { tipo: 'img', src: 'assets/proposta/foto-chopp-emporio.jpg', w: 720, h: 900, alt: 'Cliente sorrindo com chopp gelado na taça — Empório Cervejeiro' }
+            ]
+        },
+        video: {
+            legenda: 'Reels com movimento real do prato nos primeiros segundos: mais retenção, mais alcance e mais gente do bairro chegando até você.',
+            midias: [
+                { tipo: 'video', src: 'assets/proposta/reels-ponto-do-chopp.mp4', poster: 'assets/proposta/reels-ponto-do-chopp-poster.jpg', w: 360, h: 640, alt: 'Reels do Ponto do Chopp com petiscos sendo servidos e queijo puxando' }
+            ]
+        },
+        stopmotion: {
+            legenda: 'Produção autoral Cato Mídias — quadro a quadro para despertar desejo imediato.',
+            midias: [
+                { tipo: 'video', src: 'assets/proposta/stopmotion-proposta.mp4', poster: 'assets/proposta/stopmotion-proposta-poster.jpg', w: 540, h: 540, alt: 'Stop motion gastronômico produzido pela Cato Mídias' }
+            ]
+        }
+    };
+
+    function renderProva(tipo) {
+        const prova = PROVAS[tipo];
+        const box = document.getElementById('prova-midias');
+        box.replaceChildren(...prova.midias.map(m => {
+            const el = document.createElement(m.tipo);
+            el.src = m.src; el.width = m.w; el.height = m.h;
+            if (m.tipo === 'img') {
+                el.alt = m.alt; el.loading = 'lazy'; el.decoding = 'async';
+            } else {
+                el.poster = m.poster; el.setAttribute('aria-label', m.alt);
+                el.muted = true; el.autoplay = true; el.loop = true; el.playsInline = true; el.preload = 'metadata';
+                el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
+            }
+            return el;
+        }));
+        document.getElementById('prova').dataset.tipo = tipo;
+        document.getElementById('prova-legenda').textContent = prova.legenda;
+    }
+
+    // Aceita variações como "Vídeo", "FOTOS", "stop-motion"; qualquer outra coisa cai no stop motion
+    const dorBruta = (params.get('dor') || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+    const dor = dorBruta.startsWith('foto') ? 'foto' : dorBruta.startsWith('video') ? 'video' : 'stopmotion';
+    renderProva(dor);
+
     if (solucao) {
         document.getElementById('texto-solucao').textContent = solucao;
     }
