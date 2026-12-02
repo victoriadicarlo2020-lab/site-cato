@@ -6,46 +6,54 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Plano de Crescimento Visual | Cato Mídias</title>
     <link rel="icon" href="assets/cato-logo-preto.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
+        /* Manual da marca Cato: âmbar #FCA001, vermelho #B70223 (só ênfase), preto e off-white.
+           Lot nos títulos (usa a instalada no aparelho; sem ela, cai para Montserrat), Montserrat no texto. */
+        @font-face { font-family: 'Lot'; src: local('Lot'); font-display: swap; }
         :root {
-            --bg: #0a0a0a;
-            --surface: #141414;
-            --surface-light: #1e1e1e;
-            --accent: #f59e0b;
-            --text: #f5f5f5;
+            --bg: #000000;
+            --surface: #151515;
+            --surface-light: #1f1f1f;
+            --accent: #FCA001;
+            --verm: #B70223;
+            --text: #F9FAFE;
             --muted: #a3a3a3;
-            --whatsapp: #25D366;
+            --font-titulo: 'Lot', 'Montserrat', Arial, sans-serif;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body, button, input { font-family: 'Montserrat', Arial, sans-serif; }
         body { background-color: var(--bg); color: var(--text); line-height: 1.6; padding: 16px; }
         .container { max-width: 640px; margin: 0 auto; }
         
         /* Topo limpo com a logo oficial da Cato */
         .topbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 0 24px; border-bottom: 1px solid #222; }
         .topbar img { height: 32px; width: auto; }
-        .tag-exclusivo { background: rgba(245, 158, 11, 0.15); color: var(--accent); font-size: 0.75rem; font-weight: 700; padding: 5px 12px; border-radius: 20px; letter-spacing: 0.5px; text-transform: uppercase; }
+        .tag-exclusivo { background: rgba(252, 160, 1, 0.15); color: var(--accent); font-size: 0.75rem; font-weight: 700; padding: 5px 12px; border-radius: 20px; letter-spacing: 0.5px; text-transform: uppercase; }
 
         /* Hero ultra direcionado */
         .hero { padding: 32px 0 24px; }
-        .hero h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: 14px; font-weight: 800; }
+        .hero h1 { font-family: var(--font-titulo); font-size: 1.75rem; line-height: 1.2; margin-bottom: 14px; font-weight: 900; letter-spacing: -0.01em; }
         .hero h1 span { color: var(--accent); }
         .hero p { color: var(--muted); font-size: 1rem; }
 
         /* Cartões de Diagnóstico Cirúrgico */
         .card { background: var(--surface); border: 1px solid #262626; border-radius: 14px; padding: 24px; margin-bottom: 20px; }
-        .card-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
-        .diagnostico-box { background: var(--surface-light); padding: 16px; border-radius: 10px; border-left: 3px solid #ef4444; margin-bottom: 16px; }
-        .diagnostico-box strong { display: block; color: #fff; margin-bottom: 4px; font-size: 0.95rem; }
+        .card-title { font-family: var(--font-titulo); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
+        .diagnostico-box { background: var(--surface-light); padding: 16px; border-radius: 10px; border-left: 3px solid var(--verm); margin-bottom: 16px; }
+        .diagnostico-box strong { display: block; color: var(--text); margin-bottom: 4px; font-size: 0.95rem; }
         .diagnostico-box p { color: var(--muted); font-size: 0.9rem; }
 
-        .solucao-box { background: var(--surface-light); padding: 16px; border-radius: 10px; border-left: 3px solid var(--whatsapp); }
-        .solucao-box strong { display: block; color: #fff; margin-bottom: 4px; font-size: 0.95rem; }
+        .solucao-box { background: var(--surface-light); padding: 16px; border-radius: 10px; border-left: 3px solid var(--accent); }
+        .solucao-box strong { display: block; color: var(--text); margin-bottom: 4px; font-size: 0.95rem; }
         .solucao-box p { color: var(--muted); font-size: 0.9rem; }
 
         /* Diferencial Cato: Stop Motion e Prova Visual */
         .diferenciais { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
         .dif-item { background: var(--surface-light); padding: 14px; border-radius: 10px; }
-        .dif-item h4 { font-size: 0.95rem; margin-bottom: 4px; color: #fff; }
+        .dif-item h4 { font-family: var(--font-titulo); font-size: 0.95rem; margin-bottom: 4px; color: var(--text); }
         .dif-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
 
         /* Proposta Piloto */
@@ -55,8 +63,8 @@
         .lista-entregas li:last-child { border-bottom: none; }
         .check { color: var(--accent); font-weight: bold; }
 
-        .btn-cta { display: block; width: 100%; background: var(--whatsapp); color: #052e16; text-align: center; text-decoration: none; font-weight: 800; font-size: 1.05rem; padding: 18px; border-radius: 12px; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.25); transition: transform 0.2s; }
-        .btn-cta:hover { transform: translateY(-2px); }
+        .btn-cta { display: block; width: 100%; background: var(--accent); color: #000; text-align: center; text-decoration: none; font-weight: 800; font-size: 1.05rem; padding: 18px; border-radius: 12px; box-shadow: 0 4px 20px rgba(252, 160, 1, 0.25); transition: transform 0.2s, box-shadow 0.2s; }
+        .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--verm); }
         .sub-cta { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
 
         footer { text-align: center; padding: 28px 0; color: #666; font-size: 0.8rem; }
@@ -73,7 +81,7 @@
 
     <div class="hero">
         <h1>Plano visual para aumentar os pedidos de <span id="nome-cliente">sua marca</span></h1>
-        <p>Olá! Analisamos o perfil de vocês e montamos este plano rápido mostrando como transformar a apresentação de <strong id="prato-destaque" style="color:#fff;">seus principais produtos</strong> em vendas reais no salão e no delivery.</p>
+        <p>Olá! Analisamos o perfil de vocês e montamos este plano rápido mostrando como transformar a apresentação de <strong id="prato-destaque" style="color: var(--text);">seus principais produtos</strong> em vendas reais no salão e no delivery.</p>
     </div>
 
     <div class="card">
@@ -108,7 +116,7 @@
 
     <div class="card proposta">
         <div class="card-title">3. Proposta Inicial • Pacote Piloto</div>
-        <p style="font-size: 0.92rem; color: #e5e5e5;">Para você validar nosso resultado antes de qualquer contrato mensal, preparamos um formato de entrada rápido:</p>
+        <p style="font-size: 0.92rem; color: var(--text);">Para você validar nosso resultado antes de qualquer contrato mensal, preparamos um formato de entrada rápido:</p>
         
         <ul class="lista-entregas">
             <li><span class="check">✓</span> <span><strong>1 Diária de Captação</strong> no seu estabelecimento (Ribeirão Preto e região)</span></li>
